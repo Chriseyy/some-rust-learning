@@ -37,3 +37,21 @@ impl User {
         self.password == attempt
     }
 }
+
+
+// =============================================================================
+// TUPLE STRUCTS & PRIVACY 
+// Just like named structs, fields in a `pub` tuple struct are PRIVATE by default.
+// =============================================================================
+#[derive(Debug)]
+pub struct Coordinates(pub i32, i32); // `.0` is public, `.1` is private!
+
+impl Coordinates {
+    pub fn origin() -> Self {
+        Self(0, 0)
+    }
+
+    pub fn y(&self) -> i32 {
+        self.1 // Allowed inside `user.rs`
+    }
+}

@@ -14,6 +14,13 @@
 //     `main.rs`, and just write `mod user;` inside `main.rs`.
 // =============================================================================
 
+// NOTE ON FILE PATHS
+// - Modern style (used here): `models.rs` + `models/user.rs`
+// - Older style (still valid): `models/mod.rs` + `models/user/mod.rs`
+//   (Using BOTH `models.rs` and `models/mod.rs` causes a compiler error!)
+// - Remember: Declare `mod user;` ONLY ONCE here. Other files access it via
+//   `crate::models::user`—`mod` is not an `#include` statement.
+
 // Loads `models/user.rs` and makes it public so `main.rs` can access it.
 // Without `pub`, only `models.rs` itself could use `user`.
 pub mod user;
@@ -23,3 +30,12 @@ pub mod user;
 fn default_role() -> String {
     String::from("Member")
 }
+
+
+// pub mod user;
+
+// RE-EXPORTING WITH `pub use` (Chapter 7.4)
+// Makes `User` directly accessible as `models::User` instead of `models::user::User`.
+// Great when your internal folder structure (`models/user.rs`) is deeper than
+// the clean public API you want callers to use.
+pub use user::User;
